@@ -63,3 +63,76 @@ The graph is fictional and generated directly in `network.py`. Node labels and c
 
 Aaron Fernandez Pinto — Data Science student at Universidad Autónoma de Baja California (UABC).
 
+---
+
+<details>
+<summary><b>Español</b></summary>
+
+<br>
+
+# Algoritmos de optimización de rutas
+
+Una comparación reproducible de **Dijkstra, A\*, SPFA, Floyd-Warshall y BFS** sobre un mismo grafo ponderado. El proyecto separa dos preguntas que suelen mezclarse:
+
+- ¿Qué ruta tiene el menor costo total de viaje?
+- ¿Qué ruta usa la menor cantidad de segmentos viales?
+
+![Comparación de rutas](outputs/route_comparison.png)
+
+## Resultado principal
+
+Dijkstra, A\*, SPFA y Floyd-Warshall devuelven un costo ponderado mínimo de **5.10** en la misma red. BFS devuelve una ruta de dos aristas con costo **8.80** porque BFS minimiza saltos, no distancia ponderada.
+
+| Algoritmo | Objetivo | Costo ponderado | Saltos |
+|---|---|---:|---:|
+| Dijkstra | Peso mínimo | 5.10 | 4 |
+| A\* | Peso mínimo | 5.10 | 4 |
+| SPFA | Peso mínimo | 5.10 | 4 |
+| Floyd-Warshall | Peso mínimo | 5.10 | 4 |
+| BFS | Saltos mínimos | 8.80 | 2 |
+
+Esta es la corrección metodológica central del proyecto: los algoritmos se comparan sobre el **mismo grafo** y BFS se reporta según su objetivo real en lugar de declararlo ganador en distancia.
+
+## Por qué esta versión está lista para el portafolio
+
+- Una red sintética común para una comparación justa
+- Implementaciones originales de los algoritmos en lugar de llamadas de caja negra
+- Heurística euclidiana de A\* validada contra los costos de las aristas
+- Pruebas automatizadas que exigen concordancia entre los métodos de ruta mínima ponderada
+- Salidas CSV y PNG reproducibles
+- Sin domicilio, ruta real, clave de API ni datos privados de ubicación
+
+## Estructura del repositorio
+
+```text
+src/route_optimization/
+  algorithms.py    # Dijkstra, A*, SPFA, Floyd-Warshall, BFS
+  network.py       # red vial ficticia y determinista
+  analysis.py      # benchmark, exportación CSV y visualizaciones
+tests/
+  test_algorithms.py
+outputs/
+  algorithm_comparison.csv
+  route_comparison.png
+  weighted_costs.png
+```
+
+## Ejecución local
+
+```bash
+python -m pip install -e ".[dev]"
+python -m route_optimization.analysis
+pytest
+```
+
+Las mediciones de tiempo de ejecución en el CSV son microbenchmarks descriptivos para este grafo pequeño, no rankings universales. La complejidad algorítmica y la estructura del grafo importan más que una sola medición local.
+
+## Datos y privacidad
+
+El grafo es ficticio y se genera directamente en `network.py`. Las etiquetas y coordenadas de los nodos son sintéticas. Los notebooks exploratorios anteriores se usaron sólo como inspiración para el objetivo de aprendizaje y se excluyeron intencionalmente porque mezclaban definiciones de grafos y criterios de comparación.
+
+## Autor
+
+Aaron Fernandez Pinto — estudiante de Ciencia de Datos en la Universidad Autónoma de Baja California (UABC).
+
+</details>
