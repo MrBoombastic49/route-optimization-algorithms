@@ -1,0 +1,6 @@
+algorithm,objective,path,hops,weighted_cost,mean_runtime_us
+Dijkstra,minimum weight,A -> C -> E -> H -> J,4,5.1,7.221
+A*,minimum weight,A -> C -> E -> H -> J,4,5.1,8.112
+SPFA,minimum weight,A -> C -> E -> H -> J,4,5.1,8.061
+Floyd-Warshall,minimum weight,A -> C -> E -> H -> J,4,5.1,117.656
+BFS (minimum hops),minimum hops,A -> E -> J,2,8.8,4.698
