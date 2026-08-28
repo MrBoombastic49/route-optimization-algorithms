@@ -61,7 +61,7 @@ The graph is fictional and generated directly in `network.py`. Node labels and c
 
 ## Author
 
-Aaron Fernandez Pinto — Data Science student at Universidad Autónoma de Baja California (UABC).
+Aaron Fernandez Pinto, Data Science student at Universidad Autónoma de Baja California (UABC).
 
 ---
 
@@ -133,6 +133,6 @@ El grafo es ficticio y se genera directamente en `network.py`. Las etiquetas y c
 
 ## Autor
 
-Aaron Fernandez Pinto — estudiante de Ciencia de Datos en la Universidad Autónoma de Baja California (UABC).
+Aaron Fernandez Pinto, estudiante de Ciencia de Datos en la Universidad Autónoma de Baja California (UABC).
 
 </details>
